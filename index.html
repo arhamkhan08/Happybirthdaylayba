@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Layba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,500&family=Nunito:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdf5f4;
+    --rice-paper:#fffaf6;
+    --rose:#f2c9c6;
+    --rose-deep:#d98f8a;
+    --sage:#c7d6ba;
+    --sage-deep:#8fa87d;
+    --gold:#e3b978;
+    --lavender:#e6d7ec;
+    --ink:#4a3a3a;
+    --ink-soft:#7a6a68;
+    --shadow: 0 10px 30px rgba(74,58,58,0.10);
+    --shadow-hover: 0 18px 40px rgba(74,58,58,0.16);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background-color:var(--cream);
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(242,201,198,0.10), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(199,214,186,0.12), transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'Nunito', sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; }
+
+  /* ---------- corner flowers ---------- */
+  .corner-flower{
+    position:fixed;
+    inline-size:130px;
+    block-size:auto;
+    z-index:900;
+    pointer-events:none;
+    opacity:0.9;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.06));
+  }
+  .corner-flower.tl{ inset-block-start:-18px; inset-inline-start:-18px; }
+  .corner-flower.tr{ inset-block-start:-18px; inset-inline-end:-18px; transform:scaleX(-1); }
+  .corner-flower.bl{ inset-block-end:-18px; inset-inline-start:-18px; transform:scaleY(-1); }
+  .corner-flower.br{ inset-block-end:-18px; inset-inline-end:-18px; transform:scale(-1,-1); }
+
+  @media (max-inline-size:768px){
+    .corner-flower{ inline-size:80px; opacity:0.7; }
+  }
+
+  /* ---------- layout grid ---------- */
+  .page-grid{
+    display:grid;
+    grid-template-columns: 200px minmax(0,900px) 200px;
+    justify-content:center;
+    column-gap:36px;
+    max-inline-size:1440px;
+    margin:0 auto;
+    padding:70px 24px 40px;
+    align-items:stretch;
+  }
+
+  .sidebar{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    block-size:100%;
+  }
+
+  .polaroid{
+    background:#fff;
+    padding:10px 10px 26px;
+    box-shadow: 0 6px 16px rgba(74,58,58,0.12);
+    inline-size:100%;
+  }
+  .polaroid img{
+    display:block;
+    inline-size:100%;
+    block-size:120px;
+    object-fit:cover;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--lavender) 100%);
+  }
+
+  .sidebar-left .polaroid:nth-child(odd){ transform: rotate(-3deg); }
+  .sidebar-left .polaroid:nth-child(even){ transform: rotate(2deg); }
+  .sidebar-right .polaroid:nth-child(odd){ transform: rotate(3deg); }
+  .sidebar-right .polaroid:nth-child(even){ transform: rotate(-2deg); }
+  .polaroid{ transition: transform .35s ease; }
+  .polaroid:hover{ transform: rotate(0deg) scale(1.04); }
+
+  /* ---------- main content ---------- */
+  .main-content{
+    max-inline-size:900px;
+    inline-size:100%;
+  }
+
+  .hero{
+    text-align:center;
+    padding: 30px 10px 70px;
+    position:relative;
+  }
+
+  .hero h1{
+    font-family:'Lora', serif;
+    font-weight:600;
+    font-style:italic;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    margin:0 0 18px;
+    color:var(--ink);
+    letter-spacing:0.5px;
+  }
+
+  .hero .underline-swash{
+    display:block;
+    inline-size:180px;
+    block-size:16px;
+    margin:0 auto 30px;
+  }
+
+  .hero .quote{
+    font-family:'Dancing Script', cursive;
+    font-weight:600;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    color:var(--rose-deep);
+    max-inline-size:600px;
+    margin:0 auto 22px;
+  }
+
+  .hero .subtext{
+    font-family:'Nunito', sans-serif;
+    font-weight:600;
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    letter-spacing:0.5px;
+  }
+
+  /* ---------- message cards ---------- */
+  .messages{
+    display:flex;
+    flex-direction:column;
+    gap:34px;
+    margin-block-end:60px;
+  }
+
+  .card{
+    position:relative;
+    background:var(--rice-paper);
+    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.012) 0px, rgba(0,0,0,0.012) 1px, transparent 1px, transparent 26px);
+    border-radius:4px 18px 18px 18px;
+    padding:38px 42px;
+    box-shadow: var(--shadow);
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+
+  .messages .card:nth-child(1){ transform: rotate(-0.6deg); }
+  .messages .card:nth-child(2){ transform: rotate(0.5deg); }
+  .messages .card:nth-child(3){ transform: rotate(-0.4deg); }
+  .messages .card:nth-child(4){ transform: rotate(0.6deg); }
+  .messages .card:nth-child(5){ transform: rotate(-0.5deg); }
+  .messages .card:nth-child(6){ transform: rotate(0.4deg); }
+
+  .card:hover{
+    transform: translateY(-8px) rotate(0deg);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .card::before{
+    content:'🦋';
+    position:absolute;
+    inset-block-start:-16px;
+    inset-inline-start:-14px;
+    font-size:2rem;
+    filter: drop-shadow(0 4px 6px rgba(74,58,58,0.18));
+    transform: rotate(-12deg);
+  }
+
+  .card h2{
+    font-family:'Lora', serif;
+    font-weight:600;
+    font-size:1.5rem;
+    margin:0 0 14px;
+    color:var(--sage-deep);
+  }
+
+  .card p{
+    margin:0;
+    font-size:1.02rem;
+    color:var(--ink);
+  }
+
+  /* alternate accent color per card for gentle variety */
+  .messages .card:nth-child(3n+1) h2{ color: var(--rose-deep); }
+  .messages .card:nth-child(3n+2) h2{ color: var(--sage-deep); }
+  .messages .card:nth-child(3n)   h2{ color: #c79a4b; }
+
+  /* ---------- footer ---------- */
+  footer{
+    text-align:center;
+    padding:20px 0 60px;
+  }
+
+  footer h2{
+    font-family:'Lora', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:clamp(1.6rem, 3.2vw, 2.2rem);
+    color:var(--ink);
+    margin:0;
+  }
+
+  footer .footer-line{
+    inline-size:120px;
+    block-size:2px;
+    margin:22px auto 22px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border:none;
+  }
+
+  /* ---------- accessibility ---------- */
+  a:focus-visible, .polaroid:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- mobile optimization (FIXED) ---------- */
+  @media (max-inline-size:768px){
+    .page-grid{
+      display: flex;
+      flex-direction: column;
+      padding: 40px 15px 20px;
+      gap: 30px;
+    }
+    
+    .sidebar{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      block-size: auto;
+    }
+
+    /* Stacking order for mobile */
+    .sidebar-left { order: 1; margin-block-end: 20px; }
+    .main-content { order: 2; }
+    .sidebar-right { order: 3; margin-block-start: 20px; }
+    
+    .card{ padding:28px 22px; }
+    .hero{ padding:20px 0 40px; }
+    
+    /* Make images slightly taller for mobile grid */
+    .polaroid img { block-size: 160px; }
+    
+    /* Soften rotations for a cleaner look on small screens */
+    .sidebar-left .polaroid:nth-child(odd), .sidebar-left .polaroid:nth-child(even),
+    .sidebar-right .polaroid:nth-child(odd), .sidebar-right .polaroid:nth-child(even) {
+        transform: rotate(0deg); 
+    }
+    .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+    .polaroid:nth-child(even) { transform: rotate(2deg); }
+  }
+</style>
+</head>
+<body>
+
+  <img class="corner-flower tl" src="flower1.png" alt="" onerror="this.style.display='none'">
+  <img class="corner-flower tr" src="flower2.png" alt="" onerror="this.style.display='none'">
+  <img class="corner-flower bl" src="flower3.png" alt="" onerror="this.style.display='none'">
+  <img class="corner-flower br" src="flower4.png" alt="" onerror="this.style.display='none'">
+
+  <div class="page-grid">
+
+    <aside class="sidebar sidebar-left" aria-hidden="true">
+      <div class="polaroid"><img src="left1.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="left2.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="left3.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="left4.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="left5.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="left6.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="left7.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="left8.jpg" alt="" loading="lazy"></div>
+    </aside>
+
+    <main class="main-content">
+
+      <section class="hero">
+        <h1>Happy Birthday</h1>
+        <svg class="underline-swash" viewBox="0 0 180 16" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 10 C 40 2, 70 14, 90 8 S 150 2, 178 9" fill="none" stroke="#e3b978" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <p class="quote">"Wishing you a day filled with happiness, love, and all the little moments that make life beautiful."</p>
+        <p class="subtext">— Just for you, Layba ✨</p>
+      </section>
+
+      <section class="messages">
+
+        <article class="card">
+          <h2>Ek Pyari Si Dua</h2>
+          <p>Assalamualaikum Layba! Wishing you a very Happy Birthday! Allah tumhe hamesha bahut khush rakhe, tumhari har jayaz dua qubool kare, aur tumhe har kadam par kamyabi de. Meri dua hai ki tumhari life mein hamesha sukoon aur barkat bani rahe. 🌸</p>
+        </article>
+
+        <article class="card">
+          <h2>Khushiyon Bhare Din</h2>
+          <p>Khuda kare tumhara aane wala har din nayi khushiyan aur positive vibes lekar aaye. Tum jo bhi dil se chahti ho, Allah usme tumhari madad kare. Always keep smiling, kyunki tumhari smile sach mein bahut pyari hai. ✨</p>
+        </article>
+
+        <article class="card">
+          <h2>Dil Se Maafi</h2>
+          <p>Layba, mujhe is baat ka bohot acche se ehsaas hai ki tum abhi mujhse kaafi upset ho. Meri kisi nadani ki wajah se tumhara dil dukha hai, aur trust me, mujhe is baat ka bohot zyada regret hai. I am genuinely so sorry for everything. 🥺</p>
+        </article>
+
+        <article class="card">
+          <h2>Ek Guzarish</h2>
+          <p>Please apne dil se ye saari narazgi nikal do. Tumhara aise rooth jana mujhe bilkul achha nahi lagta. Mera intention tumhe hurt karna bilkul bhi nahi tha. Can we please move past this? I hope tum mujhe dil se maaf kar dogi. 🤍</p>
+        </article>
+
+        <article class="card">
+          <h2>Haqeeqat</h2>
+          <p>I know tumhe main bilkul pasand nahi hoon, and that's completely okay buddy! I admit ki apni feelings batane ke chakkar mein main thoda overbearing ho gaya tha. Us wajah se tumhe uncomfortable feel hua, aur uske liye main sach mein sharminda hoon.</p>
+        </article>
+
+        <article class="card">
+          <h2>Aakhri Baat</h2>
+          <p>Main is topic par aaj aakhri baar baat kar raha hoon. Mera bas itna sa wish hai ki hum ek halke raabte mein rahein—jaise Eid ya birthdays par ek doosre ko yaad kar lena. Roz baat na hona hi shayad behtar tha. Baaki Allah sab behtar karega In-sha-Allah. 🌙</p>
+        </article>
+
+      </section>
+
+      <footer>
+        <hr class="footer-line">
+        <h2>Once again, Happy Birthday Layba! 🌸🦋</h2>
+      </footer>
+
+    </main>
+
+    <aside class="sidebar sidebar-right" aria-hidden="true">
+      <div class="polaroid"><img src="right1.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="right2.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="right3.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="right4.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="right5.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="right6.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="right7.jpg" alt="" loading="lazy"></div>
+      <div class="polaroid"><img src="right8.jpg" alt="" loading="lazy"></div>
+    </aside>
+
+  </div>
+
+</body>
+</html>
